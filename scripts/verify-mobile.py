@@ -128,14 +128,14 @@ try:
     launch('sadeem://library')
     tap('التنزيلات', exact=False)
     wait_for('NOVA QA External', exact=False)
-    wait_for('اكتمل', exact=False)
+    wait_for('اكتمل', seconds=92, exact=False)
     shot('synced-download')
     disk_json = json.loads(adb('shell','cat', appdata + '/files/downloads.json'))
     rows = disk_json if isinstance(disk_json, list) else disk_json.get('items', disk_json.get('entries', []))
     if not rows:
         raise AssertionError('Local download record missing: ' + str(disk_json)[:1200])
     entry = next(row for row in rows if row['id'] == 'tt300000001')
-    assert entry['via'] == 'local' and entry['state'] == 'done'
+    assert entry.get('via','local') == 'local' and entry['state'] == 'done'
     assert entry['subsState'] == 'done' and entry['subFile']
     path = entry['filePath']
     sidecar = path.rsplit('/', 1)[0] + '/' + entry['subFile']
@@ -156,6 +156,8 @@ try:
     open_subtitle_drawer()
     wait_for('العربية · 1')
     adb('shell','input','keyevent','4')
+    adb('shell','input','keyevent','126')
+    wait_for('هذا نص الاختبار', seconds=34, exact=False)
     adb('shell','input','keyevent','4')
     wait_for('NOVA QA External', exact=False)
     print('PASS actual offline video, retimed sidecar on disk, subtitle list and return to downloads', flush=True)

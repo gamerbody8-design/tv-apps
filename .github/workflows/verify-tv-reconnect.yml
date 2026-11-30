@@ -1,0 +1,22 @@
+name: Verify TV stream reconnect
+on:
+  push:
+    branches: [verify/nova-tv-reconnect-1.13.2]
+permissions:
+  contents: read
+jobs:
+  reconnect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL --retry 35 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/gamerbody8-design/tv-apps/tv/nova-1.13.2/NOVA-TV-1.13.2.apk -o candidate.apk
+      - run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: python3 scripts/verify-tv-reconnect.py

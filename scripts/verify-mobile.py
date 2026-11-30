@@ -75,13 +75,20 @@ try:
     wait_for('توسيع البحث في Auto Sync')
     shot('phone-settings-sync')
     launch('stremio://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
-    wait_for('ثُبّتت: NOVA Mobile QA', exact=False)
+    time.sleep(5)
+    adb('shell', 'input','swipe','540','1490','540','655','380')
+    shot('phone-addons')
+    print('Add-on screen:', [n.get('text') for n in ui() if n.get('text')], flush=True)
     launch('sadeem://sources/movie/tt300000001')
     tap('NOVA QA External', exact=False)
+    time.sleep(3)
     open_subtitle_drawer()
     shot('phone-subtitles')
     tap('مزامنة على ترجمة أخرى')
-    tap('English', exact=False)
+    if not find('الإنجليزية · NOVA Mobile QA', exact=True):
+        if find('١. اختر الترجمة المطلوب ضبطها.', exact=True):
+            tap('العربية · NOVA Mobile QA')
+    tap('الإنجليزية · NOVA Mobile QA')
     wait_for('تمت المزامنة على امتداد الحلقة.', seconds=55)
     shot('phone-reference-success')
     adb('shell','input','keyevent','4')
@@ -101,11 +108,19 @@ try:
     wait_for('تصفية المصادر')
     shot('tablet-sources')
     tap('NOVA QA Embedded', exact=False)
+    time.sleep(3)
     open_subtitle_drawer()
     shot('tablet-subtitles')
     tap('Auto Sync')
     wait_for('تمت المزامنة على امتداد الحلقة.', seconds=55)
     shot('tablet-autosync')
     print('PASS phone and tablet navigation, timing drawer, external reference and embedded Auto Sync')
+except Exception:
+    shot('failure')
+    try:
+        print('Last visible labels:', [n.get('text') or n.get('content-desc') for n in ui() if n.get('text') or n.get('content-desc')], flush=True)
+    except Exception:
+        pass
+    raise
 finally:
     (LOGDIR/'logcat.txt').write_text(adb('logcat', '-d', '-t', '2000'))

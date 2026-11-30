@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import subprocess
@@ -163,7 +164,25 @@ try:
     print('PASS actual offline video, retimed sidecar on disk, subtitle list and return to downloads', flush=True)
     adb('shell','svc','wifi','enable')
     adb('shell','svc','data','enable')
-    print('PASS phone and tablet settings, offline playback and external reference sync')
+    launch('sadeem://sources/movie/tt300000002')
+    tap('NOVA QA Embedded', exact=False)
+    time.sleep(3)
+    adb('shell','input','keyevent','127')
+    tap('تنزيل هذا العمل')
+    launch('sadeem://library')
+    wait_for('التنزيلات (2)')
+    stop = time.monotonic() + 90
+    embedded = None
+    while time.monotonic() < stop:
+        rows = json.loads(adb('shell','cat',appdata+'/files/downloads.json'))['items']
+        embedded = next((row for row in rows if row['id'] == 'tt300000002' and row['state'] == 'done'), None)
+        if embedded:
+            break
+        time.sleep(2)
+    assert embedded, 'The Matroska movie did not finish downloading'
+    actual = adb('shell','sha256sum',quoted(embedded['filePath'])).split()[0]
+    assert actual == hashlib.sha256(Path('fixtures/nova-mobile/embedded.mkv').read_bytes()).hexdigest()
+    print('PASS the original MKV including embedded subtitles was saved byte for byte')
 except Exception:
     shot('failure')
     print('App process:', adb('shell','pidof',PACKAGE).strip() if subprocess.call(['adb','shell','pidof',PACKAGE], stdout=subprocess.DEVNULL) == 0 else 'missing', flush=True)

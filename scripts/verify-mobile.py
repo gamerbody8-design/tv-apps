@@ -28,7 +28,7 @@ def find(text, *, exact=False):
     try:
         for node in ui():
             labels = [node.get('text', ''), node.get('content-desc', '')]
-            if any(text == label if exact else text in label for label in labels):
+            if any((text == label or text in label.split(', ')) if exact else text in label for label in labels):
                 bounds = list(map(int,re.findall(r'-?\d+', node.get('bounds',''))))
                 if len(bounds) == 4 and bounds[2] > bounds[0] and bounds[3] > bounds[1]:
                     return bounds
@@ -120,7 +120,8 @@ try:
     adb('shell','input','keyevent','127')
     assert wait_for('توقيت الترجمة')[0] < wait_for('الترجمة')[0] < wait_for('الصوت')[0]
     shot('tablet-playback-controls')
-    open_subtitle_drawer()
+    l, t, r, b = wait_for('الترجمة')
+    adb('shell', 'input', 'tap', str((l+r)//2), str(b-5))
     assert wait_for('Auto Sync')[1] < wait_for('مزامنة على ترجمة أخرى')[1]
     shot('tablet-subtitle-layout')
     adb('shell','input','keyevent','4')

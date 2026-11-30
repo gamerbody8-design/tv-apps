@@ -52,12 +52,18 @@ def shot(name):
         subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=handle, check=True, timeout=10)
 
 def open_subtitle_drawer():
-    coords = find('الترجمة', exact=True)
-    if not coords:
-        res = adb('shell','wm','size').splitlines()[-1]
-        width,height = map(int,re.findall(r'\d+', res))
+    res = adb('shell','wm','size').splitlines()[-1]
+    width,height = map(int,re.findall(r'\d+', res))
+    for _ in range(9):
+        coords = find('الترجمة', exact=True)
+        if coords:
+            l,t,r,b = coords
+            adb('shell','input','tap', str((l+r)//2), str((t+b)//2))
+            break
         adb('shell','input','tap', str(width // 2), str(height // 2))
-    tap('الترجمة', seconds=18)
+        time.sleep(.7)
+    else:
+        raise AssertionError('The player did not show its subtitle control.')
     wait_for('Auto Sync', seconds=26)
     wait_for('تحديث', seconds=12)
 
@@ -124,6 +130,9 @@ try:
     print('PASS phone and tablet navigation, timing drawer, external reference and embedded Auto Sync')
 except Exception:
     shot('failure')
+    print('App process:', adb('shell','pidof',PACKAGE).strip() if subprocess.call(['adb','shell','pidof',PACKAGE], stdout=subprocess.DEVNULL) == 0 else 'missing', flush=True)
+    print('Crash log:', adb('logcat','-b','crash','-d','-t','160'), flush=True)
+    print('Visible app:', [m for m in adb('shell','dumpsys','activity','activities').splitlines() if 'ResumedActivity' in m], flush=True)
     try:
         print('Last visible labels:', [n.get('text') or n.get('content-desc') for n in ui() if n.get('text') or n.get('content-desc')], flush=True)
     except Exception:

@@ -2,6 +2,9 @@ name: Verify TV stream reconnect
 on:
   push:
     branches: [verify/nova-tv-reconnect-1.13.2]
+concurrency:
+  group: tv-reconnect-test
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

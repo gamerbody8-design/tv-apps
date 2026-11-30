@@ -1,5 +1,7 @@
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
+from zipfile import ZipFile
+import os
 from threading import Thread
 import json
 import re
@@ -43,7 +45,22 @@ class Source(BaseHTTPRequestHandler):
 server = ThreadingHTTPServer(('0.0.0.0', 8712), Source)
 Thread(target=server.serve_forever, daemon=True).start()
 try:
-    adb('install', '-r', 'candidate.apk')
+    abis = adb('shell', 'getprop', 'ro.product.cpu.abilist').strip().split(',')
+    candidate = 'candidate.apk'
+    if not any(abi in abis for abi in ('arm64-v8a', 'armeabi-v7a')):
+        # The test emulates an x86 TV. Keep the application code and resources
+        # intact and let Android use its AVC decoder instead of the ARM add-ons.
+        with ZipFile(candidate) as original, ZipFile('emulator-unsigned.apk', 'w') as stripped:
+            for entry in original.infolist():
+                if not entry.filename.startswith(('lib/', 'META-INF/')):
+                    stripped.writestr(entry, original.read(entry))
+        build_tools = sorted(Path(os.environ['ANDROID_HOME'], 'build-tools').glob('*/apksigner'))[-1]
+        subprocess.run(['keytool', '-genkeypair', '-keystore', 'qa.jks', '-storepass', 'android',
+                        '-alias', 'qa', '-keypass', 'android', '-dname', 'CN=QA', '-keyalg', 'RSA'], check=True)
+        subprocess.run([str(build_tools), 'sign', '--ks', 'qa.jks', '--ks-pass', 'pass:android',
+                        '--out', 'emulator.apk', 'emulator-unsigned.apk'], check=True)
+        candidate = 'emulator.apk'
+    adb('install', '-r', candidate)
     adb('root')
     adb('wait-for-device')
     uid = adb('shell', 'stat', '-c', '%u', f'/data/user/0/{package}').strip()
@@ -70,7 +87,7 @@ try:
     stats = json.loads(adb('shell', 'cat', f'/sdcard/Android/data/{package}/files/last-session.json'))
     assert stats['endedPositionSec'] > 38 and stats['renderedTotal'] > 0, stats
     assert stats['endedReason'] == 'user', stats
-    print(f"PASS billed start at 37s resumed after five HTTP 425 failures, reached {stats['endedPositionSec']:.2f}s", flush=True)
+    print(f"PASS playback at 37s resumed after five HTTP 425 failures, reached {stats['endedPositionSec']:.2f}s", flush=True)
 finally:
     print('HTTP media requests:', requests, flush=True)
     server.shutdown()

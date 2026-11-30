@@ -75,8 +75,15 @@ try:
     wait_for('توسيع البحث في Auto Sync')
     shot('phone-settings-sync')
     launch('stremio://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
-    time.sleep(5)
-    adb('shell', 'input','swipe','540','1490','540','655','380')
+    time.sleep(14)
+    adb('shell', 'input','swipe','540','1580','540','530','400')
+    if not find('NOVA Mobile QA'):
+        tap('manifest.json', seconds=12, exact=False)
+        adb('shell', 'input','text','https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
+        adb('shell', 'input','keyevent','4')
+        tap('تثبيت', seconds=16)
+        time.sleep(14)
+        adb('shell', 'input','swipe','540','1550','540','800','360')
     shot('phone-addons')
     print('Add-on screen:', [n.get('text') for n in ui() if n.get('text')], flush=True)
     launch('sadeem://sources/movie/tt300000001')
@@ -85,10 +92,10 @@ try:
     open_subtitle_drawer()
     shot('phone-subtitles')
     tap('مزامنة على ترجمة أخرى')
-    if not find('الإنجليزية · NOVA Mobile QA', exact=True):
+    if not find('الإنجليزية · NOVA Mobile QA', exact=False):
         if find('١. اختر الترجمة المطلوب ضبطها.', exact=True):
-            tap('العربية · NOVA Mobile QA')
-    tap('الإنجليزية · NOVA Mobile QA')
+            tap('العربية · NOVA Mobile QA', exact=False)
+    tap('الإنجليزية · NOVA Mobile QA', exact=False)
     wait_for('تمت المزامنة على امتداد الحلقة.', seconds=55)
     shot('phone-reference-success')
     adb('shell','input','keyevent','4')

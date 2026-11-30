@@ -1,0 +1,16 @@
+{
+  "id": "org.nova.qa.mobile",
+  "name": "NOVA Mobile QA",
+  "version": "1.0.0",
+  "resources": [
+    "stream",
+    "meta"
+  ],
+  "types": [
+    "movie"
+  ],
+  "idPrefixes": [
+    "tt30000000"
+  ],
+  "catalogs": []
+}

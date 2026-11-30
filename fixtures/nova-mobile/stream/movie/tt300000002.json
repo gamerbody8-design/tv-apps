@@ -1,0 +1,21 @@
+{
+  "streams": [
+    {
+      "name": "NOVA QA Embedded",
+      "title": "H.264 720p AAC",
+      "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/embedded.mkv",
+      "subtitles": [
+        {
+          "id": "qa-ar",
+          "lang": "ara",
+          "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/target.srt"
+        },
+        {
+          "id": "qa-en",
+          "lang": "eng",
+          "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/reference.srt"
+        }
+      ]
+    }
+  ]
+}

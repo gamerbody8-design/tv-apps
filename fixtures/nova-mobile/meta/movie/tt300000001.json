@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "id": "tt300000001",
+    "type": "movie",
+    "name": "NOVA QA External",
+    "description": "Locally generated playback fixture.",
+    "runtime": "5 min"
+  }
+}

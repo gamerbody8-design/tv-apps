@@ -52,6 +52,10 @@ def shot(name):
         subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=handle, check=True, timeout=10)
 
 def open_subtitle_drawer():
+    # Keep controls visible while the Android accessibility service builds its tree.
+    adb('shell', 'input', 'keyevent', '127')
+    time.sleep(1)
+    print('Before subtitle tap:', [n.get('text') for n in ui() if n.get('text')], flush=True)
     res = adb('shell','wm','size').splitlines()[-1]
     width,height = map(int,re.findall(r'\d+', res))
     for _ in range(9):
@@ -59,6 +63,8 @@ def open_subtitle_drawer():
         if coords:
             l,t,r,b = coords
             adb('shell','input','tap', str((l+r)//2), str((t+b)//2))
+            time.sleep(1)
+            print('After subtitle tap:', [n.get('text') for n in ui() if n.get('text')], flush=True)
             break
         adb('shell','input','tap', str(width // 2), str(height // 2))
         time.sleep(.7)
@@ -80,6 +86,13 @@ try:
     tap('مزامنة الترجمة')
     wait_for('توسيع البحث في Auto Sync')
     shot('phone-settings-sync')
+    adb('shell','wm','size','1800x1200')
+    adb('shell','wm','density','200')
+    wait_for('مزامنة الترجمة')
+    tap('شكل الترجمة')
+    shot('tablet-settings')
+    adb('shell', 'wm', 'size', '1080x1920')
+    adb('shell', 'wm', 'density', '420')
     launch('stremio://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
     time.sleep(14)
     adb('shell', 'input','swipe','540','1580','540','530','400')

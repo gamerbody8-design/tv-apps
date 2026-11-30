@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Get the signed APK
         run: |
-          curl -fsSL --retry 35 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/gamerbody8-design/tv-apps/mobile/nova-1.17.3/NOVA-Mobile-1.17.3.apk -o candidate.apk
+          curl -fsSL --retry 35 --retry-delay 10 --retry-all-errors https://raw.githubusercontent.com/gamerbody8-design/tv-apps/mobile/nova-1.17.4/NOVA-Mobile-1.17.4.apk -o candidate.apk
       - name: Enable emulator acceleration
         run: |
           test -c /dev/kvm

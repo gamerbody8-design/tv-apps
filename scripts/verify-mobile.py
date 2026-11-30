@@ -141,7 +141,7 @@ try:
     public_path = '/sdcard/Download/NOVA/' + entry['fileName']
     assert wait_for('Download/NOVA')
     stop = time.monotonic() + 50
-    while entry['subsState'] == 'pending' and time.monotonic() < stop:
+    while not entry.get('publicSubtitlePath') and time.monotonic() < stop:
         time.sleep(1)
         entry = next(row for row in json.loads(adb('shell','cat', appdata + '/files/downloads.json'))['items'] if row['id'] == 'tt300000001')
     assert entry['subsState'] == 'done' and entry['subFile']
@@ -151,6 +151,10 @@ try:
     assert actual == hashlib.sha256(Path('fixtures/nova-mobile/external.mp4').read_bytes()).hexdigest()
     print('PASS published video is byte-identical under Download/NOVA', flush=True)
     lines = adb('shell', 'cat', quoted(sidecar))
+    shared_sub = public_path.rsplit('.', 1)[0] + '.srt'
+    assert entry['publicSubtitlePath'].startswith('content://media/')
+    assert adb('shell', 'cat', quoted(shared_sub)) == lines
+    print('PASS external player sidecar has the same basename and corrected subtitles', flush=True)
     reference = Path('fixtures/nova-mobile/reference.srt').read_text()
     timestamp = re.compile(r'(\d\d:\d\d:\d\d,\d{3}) -->')
     def millis(t):

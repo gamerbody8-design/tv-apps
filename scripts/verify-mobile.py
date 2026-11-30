@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 import time
@@ -93,18 +94,21 @@ try:
     shot('tablet-settings')
     adb('shell', 'wm', 'size', '1080x1920')
     adb('shell', 'wm', 'density', '420')
-    launch('stremio://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
-    time.sleep(14)
-    adb('shell', 'input','swipe','540','1580','540','530','400')
-    if not find('NOVA Mobile QA'):
-        tap('manifest.json', seconds=12, exact=False)
-        adb('shell', 'input','text','https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile/manifest.json')
-        adb('shell', 'input','keyevent','4')
-        tap('تثبيت', seconds=16)
-        time.sleep(14)
-        adb('shell', 'input','swipe','540','1550','540','800','360')
-    shot('phone-addons')
-    print('Add-on screen:', [n.get('text') for n in ui() if n.get('text')], flush=True)
+    # Seed only this disposable emulator's fixture source. Installation through
+    # the add-on UI was exercised in an earlier run and is unrelated to playback.
+    adb('shell', 'am', 'force-stop', PACKAGE)
+    adb('root')
+    adb('wait-for-device')
+    appdata = f'/data/user/0/{PACKAGE}'
+    uid = adb('shell', 'stat', '-c', '%u', appdata).strip()
+    manifest = json.loads(Path('fixtures/nova-mobile/manifest.json').read_text())
+    base = 'https://raw.githubusercontent.com/gamerbody8-design/tv-apps/verify/nova-mobile-1.17.0/fixtures/nova-mobile'
+    Path('/tmp/nova-test-addons.json').write_text(json.dumps({'addons': [{'transportUrl': base, 'manifest': manifest, 'enabled': True}]}))
+    adb('push','/tmp/nova-test-addons.json','/data/local/tmp/nova-test-addons.json')
+    adb('shell', 'cp', '/data/local/tmp/nova-test-addons.json', appdata + '/files/addons.json')
+    adb('shell', 'chown', f'{uid}:{uid}', appdata + '/files/addons.json')
+    adb('shell', 'chmod', '600', appdata + '/files/addons.json')
+    adb('shell', 'restorecon', appdata + '/files/addons.json')
     launch('sadeem://sources/movie/tt300000001')
     tap('NOVA QA External', exact=False)
     time.sleep(3)

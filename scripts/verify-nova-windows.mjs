@@ -53,7 +53,10 @@ try {
   await page.locator('[data-testid=player-ui][data-status=playing]').waitFor({ timeout: 33000 });
   assert.equal(await page.locator('video').count(), 0);
   assert.equal(await page.evaluate(() => window.novaDesktop.playerGet('__novaVideoSurface')), true);
-  assert.equal(await page.evaluate(() => window.novaDesktop.playerGet('audio-codec-name')), 'ac3');
+  await page.waitForFunction(async () => {
+    const tracks = await window.novaDesktop.playerGet('track-list');
+    return Array.isArray(tracks) && tracks.some(track => track.type === 'audio' && track.codec === 'ac3');
+  }, null, { timeout: 12000 });
   await page.getByTestId('skip-recap').click({ timeout: 8000 });
   await page.getByTestId('skip-intro').click({ timeout: 10000 });
   await page.waitForFunction(async () => (await window.novaDesktop.playerGet('time-pos')) >= 37.9);

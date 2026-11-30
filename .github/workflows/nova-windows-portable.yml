@@ -1,0 +1,33 @@
+name: Publish NOVA Windows portable
+on:
+  push:
+    branches: [portable/nova-windows-0.2.28]
+
+permissions:
+  contents: write
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the published NOVA build with its Windows runtime
+        run: scripts/package-nova-windows.ps1
+      - name: Publish the public portable download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $asset = 'out/NOVA-Windows-0.2.28-x64.zip'
+          $tag = 'nova-windows-0.2.28'
+          $PSNativeCommandUseErrorActionPreference = $false
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $asset "$asset.sha256" --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag $asset "$asset.sha256" --target $env:GITHUB_SHA --title "NOVA Windows 0.2.28" --notes "Windows x64. Extract the ZIP and open NOVA.exe. Includes the native mpv player." --latest=false --repo $env:GITHUB_REPOSITORY
+          }
+          if ($LASTEXITCODE) { throw 'Release publication failed' }

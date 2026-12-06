@@ -1,7 +1,13 @@
 # tv-apps
+
 Latest TV app builds (NOVA TV + ORION TV) for Downloader installs
 
-## NOVA Mobile
+## NOVA release reference
 
-- [NOVA Mobile 1.17.4 for Android phones and tablets](https://raw.githubusercontent.com/gamerbody8-design/tv-apps/b70d16402e5cda8654c19b9e885abaee20074d10/NOVA-Mobile-1.17.4.apk)
-- [Browse the APK in the repository](https://github.com/gamerbody8-design/tv-apps/blob/b70d16402e5cda8654c19b9e885abaee20074d10/NOVA-Mobile-1.17.4.apk)
+| Device | Version | Update package |
+| --- | --- | --- |
+| Android phones and tablets | 1.17.7 | [Download APK](https://raw.githubusercontent.com/gamerbody8-design/tv-apps/edf80acaf3db43569227f632540a8f36c7786574/NOVA-Mobile-1.17.7.apk) · [tag](https://github.com/gamerbody8-design/tv-apps/tree/nova-mobile-1.17.7) |
+| Google TV | 1.13.18 | [Download APK](https://raw.githubusercontent.com/gamerbody8-design/tv-apps/f532c0a12bf7c1bd26f4641c0fccf200b5bd0ffb/NOVA-TV-1.13.18.apk) · [tag](https://github.com/gamerbody8-design/tv-apps/tree/nova-google-tv-1.13.18) |
+| Windows | 0.2.50 | [Download update ZIP](https://raw.githubusercontent.com/gamerbody8-design/tv-apps/7c3ebfe1a38c0058df7c453ff8808307331bc94a/nova-desktop-update-0.2.50.zip) · [tag](https://github.com/gamerbody8-design/tv-apps/tree/nova-windows-0.2.50) |
+
+The Windows ZIP is the update package for an existing NOVA desktop installation.

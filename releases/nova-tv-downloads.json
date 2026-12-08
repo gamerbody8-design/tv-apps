@@ -1,0 +1,14 @@
+[
+  {
+    "tag": "nova",
+    "name": "NOVA-TV.apk",
+    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/67afc6ed101ac720545a7e285ef6858b40809597/NOVA-TV-1.13.20.apk",
+    "sha256": "5c7b7030c799d07ac38fa63ee6a04992c2ee89a2fb7e7d0062b8e68a94b88bb5"
+  },
+  {
+    "tag": "nova-lab",
+    "name": "nova-tv-lab.apk",
+    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2a609f998e6968fe4a2feaa3cab211322922ac5e/NOVA-TV-Lab-1.13.20.apk",
+    "sha256": "62f80bc95651162b1e1bdf6b010a0f15f6cfdf5dde965f2d87e5f8748a1103dd"
+  }
+]

@@ -1,0 +1,42 @@
+name: Publish NOVA TV Downloader packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - releases/nova-tv-downloads.json
+      - .github/workflows/publish-nova-tv-downloads.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: nova-tv-downloader
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish signed Downloader packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          while IFS=$'\t' read -r tag name url checksum; do
+            case "$tag/$name" in
+              nova/NOVA-TV.apk|nova-lab/nova-tv-lab.apk|nova-lab/lab-manifest.json) ;;
+              *) exit 1 ;;
+            esac
+            case "$url" in https://raw.githubusercontent.com/gamerbody8-design/tv-apps/*) ;; *) exit 1 ;; esac
+            file="$work/$name"
+            curl -fsSL --retry 3 "$url" -o "$file"
+            printf '%s  %s\n' "$checksum" "$file" | sha256sum -c -
+            published=$(gh release view "$tag" --json assets --jq ".assets[] | select(.name==\"$name\").digest")
+            if [ "$published" != "sha256:$checksum" ]; then
+              gh release upload "$tag" "$file" --clobber
+            fi
+            actual=$(curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$name?rev=$checksum" | sha256sum | cut -d' ' -f1)
+            test "$actual" = "$checksum"
+          done < <(jq -r '.[] | [.tag,.name,.url,.sha256] | @tsv' releases/nova-tv-downloads.json)

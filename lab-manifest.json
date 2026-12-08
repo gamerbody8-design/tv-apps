@@ -1,1 +1,7 @@
-{"notes": "صفحة الفيلم بالتصميم المعتمد: شعار TMDB بدل العنوان النصي، الحقائق والتصنيفات والأزرار والقصة والاعتمادات بعمود واحد، وشريط أجزاء السلسلة مرتّبًا بالسنوات أسفل الصفحة بدون أي تمرير والجزء الحالي مؤطّر بشارته. أنيميشن المتدرّج مضبوط على مرجع الفيديو (38px).", "url": "https://github.com/gamerbody8-design/tv-apps/releases/download/nova-lab/nova-tv-lab.apk", "versionCode": 174, "versionName": "LAB-1.11.68.20"}
+{
+  "notes": "نقل تحديث نوفا الأساسي إلى المختبر، مع فلترة روابط الحلقات وضبط عناوين صورة البطل.",
+  "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2a609f998e6968fe4a2feaa3cab211322922ac5e/NOVA-TV-Lab-1.13.20.apk",
+  "versionCode": 215,
+  "versionName": "LAB-1.13.20",
+  "sha256": "62f80bc95651162b1e1bdf6b010a0f15f6cfdf5dde965f2d87e5f8748a1103dd"
+}

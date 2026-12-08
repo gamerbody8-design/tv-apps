@@ -2,6 +2,10 @@
 
 Latest TV app builds (NOVA TV + ORION TV) for Downloader installs
 
+## NOVA TV for Downloader
+
+Enter the [direct NOVA TV APK URL](https://raw.githubusercontent.com/gamerbody8-design/tv-apps/nova-downloader/NOVA-TV.apk) in Downloader. This address follows current stable releases and returns the APK without an HTTP redirect.
+
 ## NOVA release reference
 
 | Device | Version | Update package |

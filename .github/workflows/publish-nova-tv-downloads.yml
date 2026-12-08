@@ -40,4 +40,27 @@ jobs:
             fi
             actual=$(curl -fsSL --retry 3 "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$name?rev=$checksum" | sha256sum | cut -d' ' -f1)
             test "$actual" = "$checksum"
+            if [ "$tag/$name" = "nova/NOVA-TV.apk" ]; then
+              direct_branch=nova-downloader
+              git fetch --no-tags origin "refs/heads/$direct_branch"
+              parent=$(git rev-parse FETCH_HEAD)
+              blob=$(git hash-object -w "$file")
+              if [ "$(git rev-parse "$parent:NOVA-TV.apk")" != "$blob" ]; then
+                tree=$(printf '100644 blob %s\tNOVA-TV.apk\n' "$blob" | git mktree)
+                commit=$(printf 'Update the direct NOVA TV Downloader APK\n' |
+                  git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit-tree "$tree" -p "$parent")
+                git push origin "$commit:refs/heads/$direct_branch"
+              fi
+              direct="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$direct_branch/NOVA-TV.apk"
+              verified=false
+              for attempt in $(seq 1 8); do
+                if actual=$(curl -fsS --max-time 90 "$direct?rev=$checksum&attempt=$attempt" | sha256sum | cut -d' ' -f1) &&
+                   [ "$actual" = "$checksum" ]; then
+                  verified=true
+                  break
+                fi
+                sleep 6
+              done
+              test "$verified" = true
+            fi
           done < <(jq -r '.[] | [.tag,.name,.url,.sha256] | @tsv' releases/nova-tv-downloads.json)

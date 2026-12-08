@@ -10,5 +10,11 @@
     "name": "nova-tv-lab.apk",
     "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2a609f998e6968fe4a2feaa3cab211322922ac5e/NOVA-TV-Lab-1.13.20.apk",
     "sha256": "62f80bc95651162b1e1bdf6b010a0f15f6cfdf5dde965f2d87e5f8748a1103dd"
+  },
+  {
+    "tag": "nova-lab",
+    "name": "lab-manifest.json",
+    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/649ba38341f44f82e1f365cd072c1c9247402ba1/lab-manifest.json",
+    "sha256": "d528c901fb961a7c4dfccf4b52386b20706fa55e63218493558c842ab465acd6"
   }
 ]

@@ -42,7 +42,7 @@ jobs:
             test "$actual" = "$checksum"
             if [ "$tag/$name" = "nova/NOVA-TV.apk" ]; then
               direct_branch=nova-downloader
-              git fetch --no-tags origin "refs/heads/$direct_branch"
+              git fetch --depth=1 --no-tags origin "refs/heads/$direct_branch"
               parent=$(git rev-parse FETCH_HEAD)
               blob=$(git hash-object -w "$file")
               if [ "$(git rev-parse "$parent:NOVA-TV.apk")" != "$blob" ]; then

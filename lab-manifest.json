@@ -1,7 +1,7 @@
 {
-  "notes": "نقل تحديث نوفا الأساسي إلى المختبر، مع فلترة روابط الحلقات وضبط عناوين صورة البطل.",
-  "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2a609f998e6968fe4a2feaa3cab211322922ac5e/NOVA-TV-Lab-1.13.20.apk",
-  "versionCode": 215,
-  "versionName": "LAB-1.13.20",
-  "sha256": "62f80bc95651162b1e1bdf6b010a0f15f6cfdf5dde965f2d87e5f8748a1103dd"
+  "notes": "إضافة زر تشخيص التوقف إلى مشغّل نوفا لاب.",
+  "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2d86e62ccf196a4c73762d2b594181e5245fea86/NOVA-TV-Lab-1.13.20-diagnostics.apk",
+  "versionCode": 216,
+  "versionName": "LAB-1.13.20-diagnostics",
+  "sha256": "3b18aa91fa09169b990b7036f28bc47537117f7c9365f414849269646f898308"
 }

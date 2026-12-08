@@ -2,8 +2,8 @@
   {
     "tag": "nova",
     "name": "NOVA-TV.apk",
-    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/67afc6ed101ac720545a7e285ef6858b40809597/NOVA-TV-1.13.20.apk",
-    "sha256": "5c7b7030c799d07ac38fa63ee6a04992c2ee89a2fb7e7d0062b8e68a94b88bb5"
+    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/3b63a32099f02bdcff0aa2880e96ddffd172113e/NOVA-TV-1.14.0.apk",
+    "sha256": "b16cc685af07ebbd80aad0b0e35eed12b145a7f6237df8d22ce8ff31fcbaa387"
   },
   {
     "tag": "nova-lab",
@@ -16,5 +16,11 @@
     "name": "lab-manifest.json",
     "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/e79aa54abbda9810451f1cb69de040563ff189aa/lab-manifest.json",
     "sha256": "43e523321d23b8967e2f7b55a45388ee9ea3180e1877728027060f701a0bb674"
+  },
+  {
+    "tag": "desktop",
+    "name": "nova-desktop-update-0.2.52.zip",
+    "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/407a4417f4cf5e3cb4473844cccd1c4bccac6ca9/nova-desktop-update-0.2.52.zip",
+    "sha256": "bd22131199b562ded6f6d1b140ac023bf04a428325e97a0130a3dba835723111"
   }
 ]

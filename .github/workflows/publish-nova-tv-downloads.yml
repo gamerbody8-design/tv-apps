@@ -27,6 +27,7 @@ jobs:
           while IFS=$'\t' read -r tag name url checksum; do
             case "$tag/$name" in
               nova/NOVA-TV.apk|nova-lab/nova-tv-lab.apk|nova-lab/lab-manifest.json) ;;
+              desktop/nova-desktop-update-[0-9]*.zip) ;;
               *) exit 1 ;;
             esac
             case "$url" in https://raw.githubusercontent.com/gamerbody8-design/tv-apps/*) ;; *) exit 1 ;; esac

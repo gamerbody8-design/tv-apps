@@ -1,7 +1,1 @@
-{
-  "notes": "إضافة زر تشخيص التوقف إلى مشغّل نوفا لاب.",
-  "url": "https://raw.githubusercontent.com/gamerbody8-design/tv-apps/2d86e62ccf196a4c73762d2b594181e5245fea86/NOVA-TV-Lab-1.13.20-diagnostics.apk",
-  "versionCode": 216,
-  "versionName": "LAB-1.13.20-diagnostics",
-  "sha256": "3b18aa91fa09169b990b7036f28bc47537117f7c9365f414849269646f898308"
-}
+{"notes":"إصلاح انهيار 220 (VerifyError في alignCore$refine — إعادة كتابة الدالة بسجلات نظيفة الأنواع) مع بقاء كل محتوى 220: إصلاح تكرار إشعار Dolby Vision، AutoSync جديد (نتيجة φ، تنقيح بدايات الكلام)، وأعمال مشابهة بصفحة الأفلام فقط. لا تنشر 220 المعطوبة أبدًا.","sha256":"24a251e7d8964c75a89e3b1b6061a2c0fce2fe5f66d3ca2469199539cf7878c2","sizeBytes":22538863,"url":"https://github.com/gamerbody8-design/tv-apps/releases/download/nova-lab/nova-tv-lab.apk","versionCode":221,"versionName":"LAB-1.13.25-dvsync"}

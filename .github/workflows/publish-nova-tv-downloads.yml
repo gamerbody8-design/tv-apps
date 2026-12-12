@@ -18,8 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: releases/nova-tv-downloads.json
+          sparse-checkout-cone-mode: false
       - name: Verify and publish signed Downloader packages
         env:
+          TV_ONLY: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[nova-tv-only]') }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
@@ -63,4 +67,4 @@ jobs:
               done
               test "$verified" = true
             fi
-          done < <(jq -r '.[] | [.tag,.name,.url,.sha256] | @tsv' releases/nova-tv-downloads.json)
+          done < <(jq -r '.[] | select(env.TV_ONLY != "true" or (.tag == "nova" and .name == "NOVA-TV.apk")) | [.tag,.name,.url,.sha256] | @tsv' releases/nova-tv-downloads.json)
